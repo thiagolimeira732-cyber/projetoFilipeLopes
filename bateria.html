@@ -36,14 +36,29 @@ button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion: reduce){.pad,.card,.cta{transition:none}.card:hover,.cta:hover{transform:none}.rise{animation:none}.navpill{animation:none}.beam,.beam2{animation:none}.reveal{transition:none}}
 html{scroll-behavior:smooth}
 
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid #3a3a40;background:#1d1d20;color:#f2f2f2;align-items:center;justify-content:center;padding:0;flex:0 0 auto}
+.mmenu{position:absolute;left:10px;right:10px;top:76px;display:none;flex-direction:column;gap:2px;padding:8px;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:rgba(14,14,16,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.mmenu.open{display:flex}
+.mmenu a{display:flex !important;align-items:center;gap:10px;padding:15px 18px;border-radius:16px;font-size:17px;font-weight:600;color:#e6e6ea}
+.mmenu a:active{background:#1d1d20}
+@media (min-width:761px){.mmenu{display:none !important}}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(110%);visibility:hidden;transition:transform .35s ease, visibility 0s linear .35s;background:rgba(14,14,16,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sbar.show{transform:none;visibility:visible;transition:transform .35s ease, visibility 0s}
+.sbar-in{max-width:1152px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media (prefers-reduced-motion: reduce){.sbar,.sbar.show{transition:none}}
+@media (max-width: 760px){.burger{display:flex !important}}
+@media (max-width: 374px){.navpill .navlinks a.cta,.navpill .navlinks button.cta{display:none !important}.mmenu a.cta{background:none !important;color:#e6e6ea !important;padding:15px 18px !important;font-size:17px !important}.navpill > :first-child{font-size:18px !important;letter-spacing:.5px !important}.navpill{padding-left:14px !important}}
+
+
 @media (max-width: 760px){
 .navwrap{padding:0 10px !important}
 .navpill{margin-top:10px !important;padding:8px 8px 8px 18px !important;flex-wrap:nowrap !important;gap:8px !important}
-.navpill > :first-child{font-size:24px !important;white-space:nowrap}
-.navlinks{gap:8px !important;flex-wrap:nowrap !important}
+.navpill > :first-child{font-size:21px !important;letter-spacing:1px !important;white-space:nowrap}
+.navlinks{gap:6px !important;flex-wrap:nowrap !important}
 .navlinks a{display:none !important}
-.navlinks a.cta{display:inline-block !important;padding:10px 16px !important;font-size:14px !important;white-space:nowrap}
-.navlinks button.cta{padding:10px 16px !important;font-size:14px !important;white-space:nowrap}
+.navlinks a.cta{display:inline-block !important;padding:9px 13px !important;font-size:13px !important;white-space:nowrap}
+.navlinks button.cta{padding:9px 13px !important;font-size:13px !important;white-space:nowrap}
+.navpill{box-sizing:border-box;width:100%}
 [style*="padding:96px 64px"]{padding:56px 20px !important}
 [style*="padding:72px 64px"]{padding:48px 20px !important}
 [style*="padding:40px 64px"]{padding:32px 20px !important}
@@ -438,6 +453,35 @@ document.getElementById('faster').addEventListener('click', function(){ d.setBpm
 document.getElementById('toggle').addEventListener('click', function(){ d.toggle(); });
 // carrega os sons no primeiro toque (navegadores só liberam áudio depois de um clique)
 document.addEventListener('pointerdown', function once(){ d.loadSamples(); document.removeEventListener('pointerdown', once); });
+})();
+</script>
+
+<script>
+(function(){
+  var nl = document.querySelector('.navlinks'), wrap = document.querySelector('.navwrap');
+  if (!nl || !wrap) return;
+  var burger = document.createElement('button');
+  burger.type = 'button'; burger.className = 'burger mbtn';
+  burger.setAttribute('aria-label', 'Abrir menu'); burger.setAttribute('aria-expanded', 'false');
+  var ICON_MENU = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  var ICON_X = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  burger.innerHTML = ICON_MENU;
+  nl.appendChild(burger);
+  var panel = document.createElement('div');
+  panel.className = 'mmenu';
+  nl.querySelectorAll('a').forEach(function(a){ panel.appendChild(a.cloneNode(true)); });
+  wrap.appendChild(panel);
+  function setOpen(o){
+    panel.classList.toggle('open', o);
+    burger.setAttribute('aria-expanded', o ? 'true' : 'false');
+    burger.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu');
+    burger.innerHTML = o ? ICON_X : ICON_MENU;
+  }
+  burger.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){ if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function(e){ if (!panel.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 760) setOpen(false); });
 })();
 </script>
 </body>
