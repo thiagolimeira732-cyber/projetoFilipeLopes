@@ -36,6 +36,29 @@ button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion: reduce){.pad,.card,.cta{transition:none}.card:hover,.cta:hover{transform:none}.rise{animation:none}.navpill{animation:none}.beam,.beam2{animation:none}.reveal{transition:none}}
 html{scroll-behavior:smooth}
 
+.pad{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rot-hint{display:none}
+@media (pointer: coarse), (max-width: 760px){
+[data-pad="splash"]{min-width:52px !important;min-height:44px !important}
+[data-pad="hat"]{min-width:58px !important;min-height:46px !important}
+[data-pad="tom"],[data-pad="tom2"]{min-width:54px !important;min-height:46px !important}
+[data-pad="snare"]{min-width:62px !important;min-height:46px !important}
+[data-pad="crash"]{min-width:72px !important;min-height:42px !important}
+[data-pad="ride"]{min-width:84px !important;min-height:46px !important}
+}
+@media (max-width: 760px) and (orientation: portrait){
+.rot-hint{display:block !important}
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px){
+[style*="padding:150px 64px 24px"]{padding:78px 20px 0 !important;gap:4px !important}
+[style*="padding:150px 64px 24px"] > div:first-child{display:none !important}
+[style*="padding:150px 64px 24px"] p{display:none !important}
+[style*="padding:150px 64px 24px"] h1{font-size:30px !important}
+[style*="max-width:1080px"]{max-width:calc((100vh - 120px) * 1.739) !important}
+.rot-hint{display:none !important}
+}
+
+
 .burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid #3a3a40;background:#1d1d20;color:#f2f2f2;align-items:center;justify-content:center;padding:0;flex:0 0 auto}
 .mmenu{position:absolute;left:10px;right:10px;top:76px;display:none;flex-direction:column;gap:2px;padding:8px;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:rgba(14,14,16,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .mmenu.open{display:flex}
@@ -519,7 +542,7 @@ html{scroll-behavior:smooth}
   function overlaps(el){ if (!el) return false; var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
   function update(){
     ticking = false;
-    var pastHero = hero.getBoundingClientRect().bottom < window.innerHeight * 0.35;
+    var pastHero = hero.getBoundingClientRect().bottom < -window.innerHeight * 0.5;
     var want = pastHero && !overlaps(preco) && !overlaps(rod);
     if (want === shown) return;
     shown = want;

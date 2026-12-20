@@ -36,6 +36,29 @@ button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion: reduce){.pad,.card,.cta{transition:none}.card:hover,.cta:hover{transform:none}.rise{animation:none}.navpill{animation:none}.beam,.beam2{animation:none}.reveal{transition:none}}
 html{scroll-behavior:smooth}
 
+.pad{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rot-hint{display:none}
+@media (pointer: coarse), (max-width: 760px){
+[data-pad="splash"]{min-width:52px !important;min-height:44px !important}
+[data-pad="hat"]{min-width:58px !important;min-height:46px !important}
+[data-pad="tom"],[data-pad="tom2"]{min-width:54px !important;min-height:46px !important}
+[data-pad="snare"]{min-width:62px !important;min-height:46px !important}
+[data-pad="crash"]{min-width:72px !important;min-height:42px !important}
+[data-pad="ride"]{min-width:84px !important;min-height:46px !important}
+}
+@media (max-width: 760px) and (orientation: portrait){
+.rot-hint{display:block !important}
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px){
+[style*="padding:150px 64px 24px"]{padding:78px 20px 0 !important;gap:4px !important}
+[style*="padding:150px 64px 24px"] > div:first-child{display:none !important}
+[style*="padding:150px 64px 24px"] p{display:none !important}
+[style*="padding:150px 64px 24px"] h1{font-size:30px !important}
+[style*="max-width:1080px"]{max-width:calc((100vh - 120px) * 1.739) !important}
+.rot-hint{display:none !important}
+}
+
+
 .burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid #3a3a40;background:#1d1d20;color:#f2f2f2;align-items:center;justify-content:center;padding:0;flex:0 0 auto}
 .mmenu{position:absolute;left:10px;right:10px;top:76px;display:none;flex-direction:column;gap:2px;padding:8px;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:rgba(14,14,16,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .mmenu.open{display:flex}
@@ -167,6 +190,7 @@ html{scroll-behavior:smooth}
 
 </div>
 <div style="position:relative;text-align:center;font-size:14px;color:#9a9aa3;margin-top:6px">Clique nas peças e toque a bateria</div>
+<div class="rot-hint" style="position:relative;text-align:center;font-size:13px;color:#7d7d86;margin-top:4px">Dica: vire o celular na horizontal para tocar com mais espaço</div>
 </div>
 <div style="position:relative;max-width:620px;margin:28px auto 0;padding:0 32px 72px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:rgba(11,11,12,.9);border:1px solid #2a2a2e;border-radius:18px;padding:14px 18px">
@@ -446,13 +470,28 @@ class Drums {
 var d = new Drums();
 d.render();
 document.querySelectorAll('[data-pad]').forEach(function(b){
-  b.addEventListener('click', function(){ d.hit(b.getAttribute('data-pad'), b.getAttribute('data-kind')); });
+  var id = b.getAttribute('data-pad'), kind = b.getAttribute('data-kind');
+  // toque responde no instante em que o dedo encosta (e funciona com vários dedos)
+  b.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' && e.button !== 0) return; d.hit(id, kind); });
+  // teclado (Enter / Espaço) dispara click sem posição
+  b.addEventListener('click', function(e){ if (e.detail === 0) d.hit(id, kind); });
+  b.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 });
 document.getElementById('slower').addEventListener('click', function(){ d.setBpm(d.state.bpm - 5); });
 document.getElementById('faster').addEventListener('click', function(){ d.setBpm(d.state.bpm + 5); });
 document.getElementById('toggle').addEventListener('click', function(){ d.toggle(); });
 // carrega os sons no primeiro toque (navegadores só liberam áudio depois de um clique)
-document.addEventListener('pointerdown', function once(){ d.loadSamples(); document.removeEventListener('pointerdown', once); });
+// celulares só liberam o som depois de um toque completo: destrava no primeiro toque em qualquer lugar
+var unlockEvents = ['touchend', 'pointerup', 'click', 'keydown'];
+function unlock(){
+  try {
+    var c = d.ac();
+    if (c) { var buf = c.createBuffer(1, 1, 22050), src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); src.start(0); }
+    d.loadSamples();
+    if (c && c.state === 'running') unlockEvents.forEach(function(ev){ document.removeEventListener(ev, unlock, true); });
+  } catch (e) {}
+}
+unlockEvents.forEach(function(ev){ document.addEventListener(ev, unlock, true); });
 })();
 </script>
 
