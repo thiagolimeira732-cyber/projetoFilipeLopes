@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filipe Lopes | Curso online de bateria</title>
+<meta name="description" content="Curso online de bateria com Filipe Lopes. Pagamento único, acesso para sempre.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b0b0c%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 text-anchor=%27middle%27 font-family=%27Impact,sans-serif%27 fill=%27%23f2f2f2%27%3EFL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0b0c}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.pad{transition:transform .08s ease, filter .12s ease}
+.cta{transition:transform .15s ease, box-shadow .15s ease}
+.cta:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,255,255,.18)}
+.pad:focus-visible,.cta:focus-visible,a:focus-visible,.mbtn:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+.card{transition:border-color .2s ease, transform .2s ease}
+.card:hover{border-color:#6b6b73;transform:translateY(-4px)}
+.rise{animation:rise .9s ease}
+.reveal{transition:opacity .8s ease, transform .8s ease}
+.reveal.pre{opacity:0;transform:translateY(44px)}
+.reveal.pre.in{opacity:1;transform:none}
+.carr::-webkit-scrollbar{display:none}
+.beam{animation:sway 7s ease-in-out infinite alternate}
+.beam2{animation:sway 9s ease-in-out infinite alternate-reverse}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.navwrap{position:sticky;top:0;z-index:50;height:0;padding:0 24px}
+.navpill{animation:navin .9s ease both, navfloat 6s ease-in-out .9s infinite}
+[id]{scroll-margin-top:96px}
+@keyframes navin{from{opacity:0;transform:translateY(-48px)}}
+@keyframes navfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion: reduce){.pad,.card,.cta{transition:none}.card:hover,.cta:hover{transform:none}.rise{animation:none}.navpill{animation:none}.beam,.beam2{animation:none}.reveal{transition:none}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="background:#0b0b0c;color:#f2f2f2;font-family:Inter,system-ui,sans-serif;width:100%;overflow-x:clip">
+
+<!-- NAV -->
+<div class="navwrap">
+<div class="navpill" style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;max-width:1152px;margin:16px auto 0;padding:12px 14px 12px 32px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(14,14,16,.68);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 12px 40px rgba(0,0,0,.45)">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;letter-spacing:2px">FILIPE LOPES</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;font-size:15px;color:#b4b4bb;font-weight:500">
+<a href="bateria.html">Bateria virtual</a>
+<a href="#recursos">Recursos</a>
+<a href="#modulos">Conteúdo</a>
+<a href="#desafios">Desafios</a>
+<a href="#duvidas">Dúvidas</a>
+<a href="https://www.instagram.com/filipelopesbatera/" target="_blank" rel="noopener" aria-label="Instagram de Filipe Lopes" style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+<button class="cta" data-act="signup" style="border:0;background:#f2f2f2;color:#0b0b0c;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px">Quero começar</button>
+</div>
+</div>
+</div>
+
+<!-- HERO -->
+<div style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1a1a1f 0%,#0b0b0c 70%)">
+<video id="fundo-video" autoplay muted loop playsinline preload="auto" poster="fundo-poster.jpg" src="fundo-reel.mp4" aria-hidden="true" tabindex="-1" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:.4;pointer-events:none"></video>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.35) 45%,rgba(11,11,12,.95) 100%);pointer-events:none"></div>
+<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 35%,#000 20%,transparent 75%);pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:160px 64px 80px">
+<div class="rise" style="font-size:13px;font-weight:600;letter-spacing:3px;color:#d8d8de;border:1px solid #3a3a40;background:rgba(255,255,255,.04);padding:8px 18px;border-radius:999px">CURSO ONLINE DE BATERIA · COM FILIPE LOPES</div>
+<h1 class="rise" style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(56px,8vw,112px);line-height:.92;letter-spacing:1px">Toque bateria de verdade.<br><span style="background:linear-gradient(180deg,#ffffff 10%,#6f6f78 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent">Do zero ao palco.</span></h1>
+<p class="rise" style="margin:0;font-size:20px;line-height:1.55;color:#c4c4cb;max-width:640px">Aulas com Filipe Lopes, metrônomo, play-along e desafios para você evoluir tocando todo dia. Pague uma vez e tenha acesso para sempre.</p>
+<div class="rise" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px">
+<button class="cta" data-act="signup" style="border:0;background:#f2f2f2;color:#0b0b0c;padding:20px 38px;border-radius:999px;font-weight:700;font-size:18px">Quero começar agora</button>
+<a class="cta" href="#modulos" style="border:2px solid #5a5a62;padding:18px 32px;border-radius:999px;font-weight:600;font-size:18px">Ver o conteúdo</a>
+</div>
+<div class="rise" style="font-size:14px;color:#9a9aa3">Pagamento único no Pix ou cartão · Acesso liberado na hora</div>
+<a class="rise" href="bateria.html" style="display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:12px 22px;border-radius:999px;border:1px solid #3a3a40;background:rgba(255,255,255,.05);color:#e6e6ea;font-weight:600;font-size:15px">Experimente a bateria virtual <span aria-hidden="true">→</span></a>
+</div>
+
+</div>
+
+<!-- PROFESSOR -->
+<div id="professor" style="padding:72px 0 96px;background:#0b0b0c;border-top:1px solid #222226">
+<div class="reveal" style="max-width:1152px;margin:0 auto;padding:0 64px;display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:flex-end">
+<div style="display:flex;gap:12px">
+<button class="mbtn" data-act="prev" aria-label="Foto anterior" style="width:52px;height:52px;border-radius:50%;border:1px solid #4a4a52;background:#17171a;color:#f2f2f2;font-size:24px">‹</button>
+<button class="mbtn" data-act="next" aria-label="Próxima foto" style="width:52px;height:52px;border-radius:50%;border:1px solid #4a4a52;background:#17171a;color:#f2f2f2;font-size:24px">›</button>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:0 0 auto;width:316px;max-width:100%;background:#141416;border:1px solid #2a2a2e;border-radius:24px;padding:8px">
+<video controls playsinline preload="metadata" poster="filipe-poster.jpg" src="filipe-tocando.mp4" style="display:block;width:100%;aspect-ratio:608 / 1080;object-fit:cover;border-radius:18px;background:#000"></video>
+</div>
+<div id="carrossel" class="carr" style="flex:1 1 560px;min-width:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px">
+
+<div style="flex:0 0 304px;scroll-snap-align:start;border-radius:24px;overflow:hidden;border:1px solid #2a2a2e;background:#141416">
+<img src="foto1.jpg" alt="Filipe Lopes tocando bateria" loading="lazy" style="display:block;width:100%;aspect-ratio:304 / 540;object-fit:cover">
+</div>
+
+<div style="flex:0 0 304px;scroll-snap-align:start;border-radius:24px;overflow:hidden;border:1px solid #2a2a2e;background:#141416">
+<img src="foto2.jpg" alt="Filipe Lopes tocando bateria" loading="lazy" style="display:block;width:100%;aspect-ratio:304 / 540;object-fit:cover">
+</div>
+
+<div style="flex:0 0 304px;scroll-snap-align:start;border-radius:24px;overflow:hidden;border:1px solid #2a2a2e;background:#141416">
+<img src="foto3.jpg" alt="Filipe Lopes tocando bateria" loading="lazy" style="display:block;width:100%;aspect-ratio:304 / 540;object-fit:cover">
+</div>
+
+<div style="flex:0 0 304px;scroll-snap-align:start;border-radius:24px;overflow:hidden;border:1px solid #2a2a2e;background:#141416">
+<img src="foto4.jpg" alt="Filipe Lopes tocando bateria" loading="lazy" style="display:block;width:100%;aspect-ratio:304 / 540;object-fit:cover">
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- RECURSOS -->
+<div id="recursos" style="padding:96px 64px;background:#101012;border-bottom:1px solid #222226">
+<div class="reveal" style="max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:700px">
+<div style="font-size:14px;font-weight:700;letter-spacing:3px;color:#f2f2f2">O QUE TEM DENTRO</div>
+<h2 style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1">Mais que videoaula: você toca junto</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+
+<div class="card" style="background:#17171a;border:1px solid #2a2a2e;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1;color:#f2f2f2">01</div>
+<h3 style="margin:0;font-size:21px;font-weight:700">Bateria virtual</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Treine os ritmos direto no site, ouvindo cada peça, antes de tocar na sua bateria.</p>
+</div>
+
+<div class="card" style="background:#17171a;border:1px solid #2a2a2e;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1;color:#f2f2f2">02</div>
+<h3 style="margin:0;font-size:21px;font-weight:700">Metrônomo e play-along</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Ajuste o BPM em cada aula e toque junto com a música e o professor.</p>
+</div>
+
+<div class="card" style="background:#17171a;border:1px solid #2a2a2e;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1;color:#f2f2f2">03</div>
+<h3 style="margin:0;font-size:21px;font-weight:700">Partitura sincronizada</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">A nota acende no tempo certo, em câmera lenta ou na velocidade real.</p>
+</div>
+
+<div class="card" style="background:#17171a;border:1px solid #2a2a2e;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1;color:#f2f2f2">04</div>
+<h3 style="margin:0;font-size:21px;font-weight:700">Desafios e ranking</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Um groove novo toda semana. Pontos, medalhas e a turma te acompanhando.</p>
+</div>
+
+<div class="card" style="background:#17171a;border:1px solid #2a2a2e;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1;color:#f2f2f2">05</div>
+<h3 style="margin:0;font-size:21px;font-weight:700">Níveis e certificado</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Do iniciante ao avançado, com certificado ao concluir cada etapa.</p>
+</div>
+
+<div class="card" style="background:#17171a;border:1px solid #2a2a2e;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1;color:#f2f2f2">06</div>
+<h3 style="margin:0;font-size:21px;font-weight:700">Feedback no seu vídeo</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Mande seu vídeo tocando e receba a opinião de quem toca de verdade.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div style="padding:96px 64px">
+<div class="reveal" style="max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<h2 style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;text-align:center">Como funciona</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:12px">
+<div style="width:84px;height:84px;border-radius:50%;background:#f2f2f2;color:#0b0b0c;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1">1</div>
+<h3 style="margin:0;font-size:22px;font-weight:700">Garanta seu acesso</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb;max-width:300px">Pague uma vez no Pix ou cartão e entre na área do aluno na hora.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:12px">
+<div style="width:84px;height:84px;border-radius:50%;background:#f2f2f2;color:#0b0b0c;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1">2</div>
+<h3 style="margin:0;font-size:22px;font-weight:700">Assista e toque junto</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb;max-width:300px">Siga as aulas com metrônomo, partitura e play-along.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:12px">
+<div style="width:84px;height:84px;border-radius:50%;background:#f2f2f2;color:#0b0b0c;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1">3</div>
+<h3 style="margin:0;font-size:22px;font-weight:700">Complete os desafios</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb;max-width:300px">Envie seus vídeos, ganhe medalhas e libere o próximo nível.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- MÓDULOS -->
+<div id="modulos" style="padding:96px 64px;background:#101012;border-top:1px solid #222226">
+<div class="reveal" style="max-width:1152px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:14px;font-weight:700;letter-spacing:3px;color:#f2f2f2">CONTEÚDO</div>
+<h2 style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1">Do primeiro ritmo aos grooves avançados</h2>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#b4b4bb">Cada módulo termina com um desafio. Passou, libera o próximo e ganha a medalha.</p>
+<button class="cta" data-act="signup" style="background:none;color:#f2f2f2;font-size:16px;align-self:flex-start;border:2px solid #5a5a62;padding:14px 28px;border-radius:999px;font-weight:600;margin-top:8px">Começar pela aula grátis</button>
+</div>
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
+
+<div class="card" style="display:flex;align-items:center;gap:20px;background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:20px 24px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:40px;line-height:1;color:#7a7a83;min-width:48px">01</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:18px;font-weight:700">Primeiros passos</div>
+<div style="font-size:15px;color:#b4b4bb">Postura, baquetas e conhecendo a bateria</div>
+</div>
+<div style="font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:999px;border:1px solid #5a5a62;color:#d0d0d6;white-space:nowrap">AULA GRÁTIS</div>
+</div>
+
+<div class="card" style="display:flex;align-items:center;gap:20px;background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:20px 24px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:40px;line-height:1;color:#7a7a83;min-width:48px">02</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:18px;font-weight:700">Ritmo e coordenação</div>
+<div style="font-size:15px;color:#b4b4bb">Seu primeiro groove usando mãos e pés</div>
+</div>
+<div style="font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:999px;border:1px solid #5a5a62;color:#d0d0d6;white-space:nowrap">EM BREVE</div>
+</div>
+
+<div class="card" style="display:flex;align-items:center;gap:20px;background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:20px 24px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:40px;line-height:1;color:#7a7a83;min-width:48px">03</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:18px;font-weight:700">Viradas e pratos</div>
+<div style="font-size:15px;color:#b4b4bb">Fills, crash e dinâmica</div>
+</div>
+<div style="font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:999px;border:1px solid #5a5a62;color:#d0d0d6;white-space:nowrap">EM BREVE</div>
+</div>
+
+<div class="card" style="display:flex;align-items:center;gap:20px;background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:20px 24px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:40px;line-height:1;color:#7a7a83;min-width:48px">04</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:18px;font-weight:700">Estilos</div>
+<div style="font-size:15px;color:#b4b4bb">Pop, gospel e mais</div>
+</div>
+<div style="font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:999px;border:1px solid #5a5a62;color:#d0d0d6;white-space:nowrap">EM BREVE</div>
+</div>
+
+<div class="card" style="display:flex;align-items:center;gap:20px;background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:20px 24px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:40px;line-height:1;color:#7a7a83;min-width:48px">05</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:18px;font-weight:700">Avançado</div>
+<div style="font-size:15px;color:#b4b4bb">Pedal duplo, independência e solos</div>
+</div>
+<div style="font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:999px;border:1px solid #5a5a62;color:#d0d0d6;white-space:nowrap">EM BREVE</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- DESAFIOS -->
+<div id="desafios" style="padding:96px 64px">
+<div class="reveal" style="max-width:1152px;margin:0 auto;background:#f2f2f2;color:#0b0b0c;border-radius:32px;padding:64px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:14px;font-weight:800;letter-spacing:3px">DESAFIO DA SEMANA</div>
+<h2 style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(44px,6vw,80px);line-height:.95">Toque, grave, suba no ranking</h2>
+<p style="margin:0;font-size:18px;line-height:1.5;font-weight:500;max-width:520px">Toda semana um groove novo. Envie seu vídeo, ganhe pontos e medalhas e veja quem está tocando mais que você.</p>
+</div>
+<button class="cta" data-act="signup" style="border:0;font-size:16px;background:#0b0b0c;color:#ffffff;padding:20px 38px;border-radius:999px;font-weight:700;font-size:18px">Entrar no ranking</button>
+</div>
+</div>
+
+<!-- PREÇO -->
+<div id="preco" style="position:relative;overflow:hidden;padding:96px 64px;background:#101012;border-top:1px solid #222226">
+<img src="foto3.jpg" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:.3">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,16,18,.92) 0%,rgba(16,16,18,.4) 55%,rgba(16,16,18,.78) 100%)"></div>
+<div class="reveal" style="position:relative;max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:14px;font-weight:700;letter-spacing:3px;color:#f2f2f2">ACESSO COMPLETO</div>
+<h2 style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(44px,6vw,72px);line-height:.98">Pague uma vez. Toque para sempre.</h2>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#b4b4bb">Sem mensalidade e sem renovação. Todas as aulas novas que forem lançadas entram no seu acesso.</p>
+</div>
+<div style="flex:1 1 360px;min-width:0;background:rgba(23,23,26,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid #f2f2f2;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:22px;box-shadow:0 0 60px rgba(255,255,255,.07)">
+<div style="font-size:14px;font-weight:700;letter-spacing:2px;color:#b4b4bb">PAGAMENTO ÚNICO</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:20px;color:#9a9aa3;text-decoration:line-through;font-weight:600">De R$ 750</span><span style="background:#f2f2f2;color:#0b0b0c;font-size:13px;font-weight:800;letter-spacing:1px;padding:5px 12px;border-radius:999px">60% OFF</span></div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font-size:18px;color:#d8d8de;font-weight:600">Por</span><span style="font-family:'Bebas Neue',Impact,sans-serif;font-size:88px;line-height:1">R$ 300</span></div>
+<div style="font-size:14px;color:#9a9aa3">Pagamento único · sem mensalidade</div>
+</div>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;color:#d8d8de">
+<li>✓ Todas as aulas e módulos</li>
+<li>✓ Bateria virtual e metrônomo</li>
+<li>✓ Desafios semanais e ranking</li>
+<li>✓ Certificado de conclusão</li>
+<li>✓ Acesso vitalício</li>
+</ul>
+<button class="cta" data-act="signup" style="border:0;text-align:center;background:#f2f2f2;color:#0b0b0c;padding:18px 24px;border-radius:999px;font-weight:700;font-size:18px">Quero meu acesso</button>
+<div style="font-size:13px;color:#9a9aa3;text-align:center">Pix ou cartão · Liberação automática</div>
+</div>
+</div>
+</div>
+
+<!-- DÚVIDAS -->
+<div id="duvidas" style="padding:96px 64px">
+<div class="reveal" style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<h2 style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1">Perguntas frequentes</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px">
+
+<div style="background:#141416;border:1px solid #2a2a2e;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:18px;font-weight:700">Tem mensalidade?</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Não. O pagamento é único e você não paga nada depois.</p>
+</div>
+
+<div style="background:#141416;border:1px solid #2a2a2e;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:18px;font-weight:700">Por quanto tempo tenho acesso?</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Para sempre, incluindo as aulas novas que forem lançadas.</p>
+</div>
+
+<div style="background:#141416;border:1px solid #2a2a2e;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:18px;font-weight:700">Como recebo o acesso?</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Assim que o pagamento é confirmado, o acesso é liberado automaticamente.</p>
+</div>
+
+<div style="background:#141416;border:1px solid #2a2a2e;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:18px;font-weight:700">Posso começar sem experiência?</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#b4b4bb">Sim. O curso começa do zero, com a aula grátis para você conhecer.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- RODAPÉ -->
+<div style="padding:40px 64px;border-top:1px solid #222226;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#9a9aa3">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;letter-spacing:2px;color:#f2f2f2">FILIPE LOPES</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px">
+<a href="https://www.instagram.com/filipelopesbatera/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;color:#f2f2f2;font-weight:600"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@filipelopesbatera</a>
+<div>© 2026 Filipe Lopes. Todos os direitos reservados.</div>
+</div>
+</div>
+
+
+<!-- CADASTRO / LOGIN -->
+<div id="modal" hidden style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)">
+<div id="modal-box" role="dialog" aria-modal="true" aria-label="Cadastrar ou entrar" class="rise" style="position:relative;width:100%;max-width:440px;max-height:100%;overflow-y:auto;box-sizing:border-box;background:#141416;border:1px solid #2a2a2e;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)">
+<button class="mbtn" data-act="close" aria-label="Fechar" style="position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid #3a3a40;background:#1d1d20;color:#f2f2f2;font-size:20px;line-height:1">×</button>
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:34px;letter-spacing:1px;line-height:1;padding-right:48px">FILIPE LOPES</div>
+<div id="m-form" style="display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;gap:6px;padding:5px;border-radius:999px;background:#0b0b0c;border:1px solid #2a2a2e">
+<button id="tab-signup" class="mbtn" data-act="tab-signup" style="flex:1;height:42px;border-radius:999px;border:0;font-weight:700;font-size:15px">Cadastrar</button>
+<button id="tab-login" class="mbtn" data-act="tab-login" style="flex:1;height:42px;border-radius:999px;border:0;font-weight:700;font-size:15px">Entrar</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div id="m-title" style="font-family:'Bebas Neue',Impact,sans-serif;font-size:40px;line-height:1"></div>
+<div id="m-text" style="font-size:15px;line-height:1.5;color:#b4b4bb"></div>
+</div>
+<form id="m-formel" novalidate style="display:flex;flex-direction:column;gap:16px">
+<div id="m-name-wrap"><label for="f-nome" style="font-size:13px;font-weight:600;color:#b4b4bb;margin-bottom:6px;display:block">Nome</label><input id="f-nome" type="text" autocomplete="name" placeholder="Seu nome" style="width:100%;box-sizing:border-box;height:52px;border-radius:14px;border:1px solid #3a3a40;background:#0b0b0c;color:#f2f2f2;font-family:inherit;font-size:16px;padding:0 16px"></div>
+<div><label for="f-email" style="font-size:13px;font-weight:600;color:#b4b4bb;margin-bottom:6px;display:block">E-mail</label><input id="f-email" type="email" autocomplete="email" placeholder="voce@email.com" style="width:100%;box-sizing:border-box;height:52px;border-radius:14px;border:1px solid #3a3a40;background:#0b0b0c;color:#f2f2f2;font-family:inherit;font-size:16px;padding:0 16px"></div>
+<div><label for="f-senha" style="font-size:13px;font-weight:600;color:#b4b4bb;margin-bottom:6px;display:block">Senha</label><input id="f-senha" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" style="width:100%;box-sizing:border-box;height:52px;border-radius:14px;border:1px solid #3a3a40;background:#0b0b0c;color:#f2f2f2;font-family:inherit;font-size:16px;padding:0 16px"></div>
+<div id="m-err" role="alert" hidden style="font-size:14px;line-height:1.45;color:#ffb3b3;background:rgba(255,90,90,.1);border:1px solid rgba(255,120,120,.35);border-radius:12px;padding:10px 14px"></div>
+<button id="m-submit" class="cta" type="submit" style="border:0;background:#f2f2f2;color:#0b0b0c;height:56px;border-radius:999px;font-weight:700;font-size:17px"></button>
+</form>
+<div style="font-size:14px;color:#9a9aa3;text-align:center"><span id="m-switch-text"></span> <button id="m-switch" class="mbtn" data-act="switch" style="background:none;border:0;padding:0;color:#f2f2f2;font-weight:700;font-size:14px;text-decoration:underline"></button></div>
+</div>
+<div id="m-done" hidden style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<div style="width:64px;height:64px;border-radius:50%;background:#f2f2f2;color:#0b0b0c;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800">✓</div>
+<div id="d-title" style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1"></div>
+<div id="d-text" style="font-size:16px;line-height:1.55;color:#b4b4bb"></div>
+<button class="cta" data-act="close" style="border:0;width:100%;background:#f2f2f2;color:#0b0b0c;height:56px;border-radius:999px;font-weight:700;font-size:17px">Continuar</button>
+</div>
+</div>
+</div>
+
+</div>
+<script>
+(function(){
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(id){ return document.getElementById(id); };
+
+  // ---- vídeo de fundo
+  var v = $('fundo-video');
+  if (v) { v.muted = true; if (!calm) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+
+  // ---- carrossel
+  function carStep(dir, manual){
+    var el = $('carrossel');
+    if (!el || !el.firstElementChild) return;
+    if (!manual && el.matches(':hover')) return;
+    var w = el.firstElementChild.offsetWidth + 16;
+    var end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 6;
+    var start = el.scrollLeft <= 2;
+    if (dir > 0 && end) el.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir < 0 && start) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+    else el.scrollBy({ left: dir * w, behavior: 'smooth' });
+  }
+  if (!calm) setInterval(function(){ carStep(1, false); }, 4200);
+
+  // ---- seções aparecendo ao rolar
+  setTimeout(function(){
+    if (calm || typeof IntersectionObserver === 'undefined') return;
+    var vh = window.innerHeight || 800;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){
+      if (el.getBoundingClientRect().top > vh * 0.9) { el.classList.add('pre'); io.observe(el); }
+    });
+  }, 300);
+
+  // ---- cadastro / login (visual: ainda sem sistema de contas)
+  var st = { tab: 'signup', done: false };
+  var modal = $('modal');
+  function paint(){
+    var signup = st.tab === 'signup';
+    $('m-form').hidden = st.done;
+    $('m-done').hidden = !st.done;
+    $('m-form').style.display = st.done ? 'none' : 'flex';
+    $('m-done').style.display = st.done ? 'flex' : 'none';
+    $('tab-signup').style.background = signup ? '#f2f2f2' : 'transparent';
+    $('tab-signup').style.color = signup ? '#0b0b0c' : '#d8d8de';
+    $('tab-login').style.background = signup ? 'transparent' : '#f2f2f2';
+    $('tab-login').style.color = signup ? '#d8d8de' : '#0b0b0c';
+    $('m-title').textContent = signup ? 'Crie sua conta' : 'Bem-vindo de volta';
+    $('m-text').textContent = signup ? 'Cadastre-se para garantir seu acesso ao curso por R$ 300, pagamento único.' : 'Entre para continuar de onde você parou.';
+    $('m-submit').textContent = signup ? 'Criar conta' : 'Entrar';
+    $('m-switch-text').textContent = signup ? 'Já tem conta?' : 'Ainda não tem conta?';
+    $('m-switch').textContent = signup ? 'Entrar' : 'Cadastrar';
+    $('m-name-wrap').style.display = signup ? 'block' : 'none';
+    $('f-senha').autocomplete = signup ? 'new-password' : 'current-password';
+  }
+  function openModal(tab){
+    st.tab = tab; st.done = false;
+    $('m-err').hidden = true;
+    paint();
+    modal.hidden = false; modal.style.display = 'flex';
+    setTimeout(function(){ var f = $(tab === 'signup' ? 'f-nome' : 'f-email'); if (f) f.focus(); }, 50);
+  }
+  function closeModal(){ modal.hidden = true; modal.style.display = 'none'; }
+  function showErr(t){ var e = $('m-err'); e.textContent = t; e.hidden = false; }
+  $('m-formel').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = $('f-nome').value.trim(), email = $('f-email').value.trim(), pass = $('f-senha').value;
+    if (st.tab === 'signup' && !name) return showErr('Digite seu nome.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Digite um e-mail válido.');
+    if (pass.length < 6) return showErr('A senha precisa ter pelo menos 6 caracteres.');
+    $('m-err').hidden = true;
+    var first = name.split(' ')[0];
+    var signup = st.tab === 'signup';
+    $('d-title').textContent = signup ? (first ? 'Conta criada, ' + first + '!' : 'Conta criada!') : 'Login feito!';
+    $('d-text').textContent = signup ? 'Falta só o pagamento de R$ 300 (Pix ou cartão) para liberar seu acesso ao curso.' : 'Que bom ter você de volta. Seu acesso está liberado.';
+    st.done = true; paint();
+  });
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.getAttribute('data-act');
+    if (a === 'signup' || a === 'tab-signup') openModal('signup');
+    else if (a === 'tab-login') openModal('login');
+    else if (a === 'switch') openModal(st.tab === 'signup' ? 'login' : 'signup');
+    else if (a === 'close') closeModal();
+    else if (a === 'prev') carStep(-1, true);
+    else if (a === 'next') carStep(1, true);
+  });
+  closeModal();
+})();
+</script>
+</body>
+</html>
